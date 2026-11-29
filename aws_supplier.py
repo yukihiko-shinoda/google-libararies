@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: MIT
 """Supplies AWS security credentials to Google workload identity federation through boto3."""
 
+from __future__ import annotations
+
 from typing import TYPE_CHECKING
 from typing import override
 
@@ -28,7 +30,7 @@ class Boto3AwsSecurityCredentialsSupplier(AwsSecurityCredentialsSupplier):
         self.session = boto3.Session() if session is None else session
 
     @override
-    def get_aws_security_credentials(self, context: "SupplierContext", request: "Request") -> AwsSecurityCredentials:
+    def get_aws_security_credentials(self, context: SupplierContext, request: Request) -> AwsSecurityCredentials:
         credentials = self.session.get_credentials()
         frozen = None if credentials is None else credentials.get_frozen_credentials()
         if frozen is None or frozen.access_key is None or frozen.secret_key is None:
@@ -43,7 +45,7 @@ class Boto3AwsSecurityCredentialsSupplier(AwsSecurityCredentialsSupplier):
         return AwsSecurityCredentials(frozen.access_key, frozen.secret_key, frozen.token)
 
     @override
-    def get_aws_region(self, context: "SupplierContext", request: "Request") -> str:
+    def get_aws_region(self, context: SupplierContext, request: Request) -> str:
         region = self.session.region_name
         if region is None:
             msg = "AWS region was not found by boto3."

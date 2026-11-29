@@ -2,16 +2,16 @@
 # SPDX-License-Identifier: MIT
 """The API about Google Drive."""
 
+from __future__ import annotations
+
 import io
 from logging import getLogger
-from pathlib import Path
 from typing import TYPE_CHECKING
 from typing import Any
 from typing import ClassVar
 
 import google.auth
 from google.auth import aws
-from google.auth.credentials import Credentials
 from google.auth.exceptions import DefaultCredentialsError
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaIoBaseDownload
@@ -22,8 +22,10 @@ from googlelibraries.credentials_manager import CredentialsManager
 if TYPE_CHECKING:
     from collections.abc import Generator
     from collections.abc import Mapping
+    from pathlib import Path
 
     from google.auth.aws import AwsSecurityCredentialsSupplier
+    from google.auth.credentials import Credentials
     from googleapiclient._apis.drive.v3.resources import DriveResource
     from googleapiclient._apis.drive.v3.schemas import File
 
@@ -57,8 +59,8 @@ class CredentialsFactory:
     @classmethod
     def create_from_aws_external_account(
         cls,
-        info: "Mapping[str, Any]",
-        supplier: "AwsSecurityCredentialsSupplier | None" = None,
+        info: Mapping[str, Any],
+        supplier: AwsSecurityCredentialsSupplier | None = None,
     ) -> Credentials:
         """Create workload identity federation credentials for AWS, supplying AWS credentials through boto3.
 
@@ -129,7 +131,7 @@ class GoogleDrive:
         # however, we know there is only 1 folder with that name, so we just get the id of the 1st item in the list
         return files[0].get("id")
 
-    def get_files(self) -> list["File"]:
+    def get_files(self) -> list[File]:
         """Get the files in the root folder.
 
         Returns: The list of files.
@@ -137,7 +139,7 @@ class GoogleDrive:
         response = self.resource.list(pageSize=10, fields="nextPageToken, files(id, name)").execute()
         return response.get("files", [])
 
-    def get_files_in_folder(self, folder_name: str, file_name_contains: str) -> "Generator[File]":
+    def get_files_in_folder(self, folder_name: str, file_name_contains: str) -> Generator[File]:
         """Get the files in the folder.
 
         Args:

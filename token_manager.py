@@ -2,13 +2,18 @@
 # SPDX-License-Identifier: MIT
 """Token manager."""
 
-from pathlib import Path
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
 
 from google.auth.exceptions import RefreshError
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 
 from googlelibraries import DIRECTORY_GCP_SECRET
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 class TokenManager:

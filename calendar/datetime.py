@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: MIT
 """Datetime for radiko specification."""
 
+from __future__ import annotations
+
 from datetime import datetime
 from typing import TYPE_CHECKING
 from zoneinfo import ZoneInfo
@@ -15,7 +17,7 @@ class GoogleCalendarDatetime:
     """Datetime for Google Calendar specification."""
 
     @staticmethod
-    def convert_to_google_calendar_format(datetime_value: datetime) -> "EventDateTime":
+    def convert_to_google_calendar_format(datetime_value: datetime) -> EventDateTime:
         tzinfo = datetime_value.tzinfo
         if not isinstance(tzinfo, ZoneInfo):
             msg = "Datetime must be created with ZoneInfo"
@@ -27,7 +29,7 @@ class GoogleCalendarDatetime:
         }
 
     @staticmethod
-    def convert_to_datetime(event_datetime: "EventDateTime") -> datetime:
+    def convert_to_datetime(event_datetime: EventDateTime) -> datetime:
         return datetime.fromisoformat(event_datetime["dateTime"]).astimezone(
             ZoneInfo(event_datetime["timeZone"]),
         )

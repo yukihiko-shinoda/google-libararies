@@ -5,13 +5,19 @@
 see: https://developers.google.com/calendar/api/quickstart/python
 """
 
-from pathlib import Path
+from __future__ import annotations
 
-from google.oauth2.credentials import Credentials
+from typing import TYPE_CHECKING
+
 from google_auth_oauthlib.flow import InstalledAppFlow
 
 from googlelibraries import DIRECTORY_GCP_SECRET
 from googlelibraries.token_manager import TokenManager
+
+if TYPE_CHECKING:
+    from pathlib import Path
+
+    from google.oauth2.credentials import Credentials
 
 
 class CredentialsManager:

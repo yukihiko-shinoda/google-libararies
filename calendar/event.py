@@ -2,13 +2,16 @@
 # SPDX-License-Identifier: MIT
 """Model of Google Calendar event."""
 
+from __future__ import annotations
+
 from dataclasses import dataclass
-from datetime import datetime
 from typing import TYPE_CHECKING
 
 from googlelibraries.calendar.datetime import GoogleCalendarDatetime
 
 if TYPE_CHECKING:
+    from datetime import datetime
+
     from googleapiclient._apis.calendar.v3.schemas import Event as EventSchema
 
 
@@ -21,7 +24,7 @@ class Event:
     end: datetime
     description: str | None = None
 
-    def convert_to_body(self) -> "EventSchema":
+    def convert_to_body(self) -> EventSchema:
         """Convert to body for Google Calendar API."""
         body: EventSchema = {
             "summary": self.summary,
@@ -43,7 +46,7 @@ class Event:
 
 class EventFactory:
     @staticmethod
-    def create(event: "EventSchema") -> Event:
+    def create(event: EventSchema) -> Event:
         return Event(
             summary=event["summary"],
             start=GoogleCalendarDatetime.convert_to_datetime(event["start"]),
